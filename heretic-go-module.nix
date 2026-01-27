@@ -1,9 +1,10 @@
 # Copied from nixpkgs.
 #
 # This is a variation of the buildGoModule that uses __noChroot
-{ go, cacert, git, lib, stdenv }:
+{ go, cacert, git, lib, stdenv }@default:
 
 { name ? "${args'.pname}-${args'.version}"
+, go ? default.go
 , src
 , nativeBuildInputs ? [ ]
 , passthru ? { }
